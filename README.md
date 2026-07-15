@@ -1,43 +1,54 @@
 # Design Skill Pack for AI Agent Coding Platforms
 
-A Codex-first, UX-practitioner-centered skill pack that helps AI coding agents perform stronger UX and product review work.
+**UX and product-design workflows that help coding agents evaluate the experience they are building—not only whether the code works.**
 
-## Why this exists
-AI coding agent ecosystems have strong implementation and code-quality skills, but there is still a visible gap in design and product discovery support for:
-- UX QA
-- PMF/FMF review
-- UX review
-- Research brief generation
+This Codex-first skill pack experiments with bringing stronger UX review, product discovery, research framing, and design QA into agent-assisted software development.
 
-This repository starts with a Codex-first v0 and is designed to be portable to other agent platforms.
+## The product gap
 
-## v0 goals
-- Define clear role boundaries for `/design-qa`, `/pmf-review`, `/ux-review`, and `/research-brief`.
-- Establish security constraints for each skill.
-- Implement one vertical MVP slice end-to-end so the pack is usable immediately.
-- Encode a personalized operator lens so outputs reflect a real practitioner method.
+AI coding agents are increasingly capable at implementation and code review, but product teams still need stronger support for questions such as:
 
-## Planned structure
-- `docs/`: strategy, planning, and review artifacts
-- `skills/`: skill specs and role boundaries
-- `src/`: executable helper code for MVP skill workflows
-- `tests/`: minimal automated checks
-- `logs/`: daily and milestone decision trails
+- Is the experience understandable and usable?
+- Does the proposed feature solve a meaningful user problem?
+- What evidence supports the design decision?
+- Where should an agent act autonomously, ask for input, or stop?
+- How can design judgment be encoded without flattening it into a generic checklist?
 
-## Quickstart
-Validate role contracts:
+This repository treats those as product and interaction-design problems, not just prompt-engineering tasks.
+
+## Current skill set
+
+- **`/design-qa`** — identify usability, interaction, accessibility, and experience-quality risks
+- **`/pmf-review`** — examine product–market and feature–market assumptions
+- **`/ux-review`** — critique a flow from the user’s perspective and prioritize improvements
+- **`/research-brief`** — turn an emerging product question into a structured research brief
+
+The v0 establishes explicit role boundaries and security constraints for each skill, then implements working artifact-generation paths so the system can be tested rather than discussed only in theory.
+
+## Design principles
+
+- Preserve uncertainty and evidence quality instead of manufacturing confidence.
+- Separate product judgment from implementation correctness.
+- Make recommendations inspectable and open to human review.
+- Ask for user input only when ambiguity materially changes the output.
+- Treat the practitioner’s operating lens as a visible design choice, not hidden objectivity.
+- Start with small working probes before committing to platform-scale architecture.
+
+## Try it
+
+Validate the role contracts:
 
 ```bash
 make check-contracts
 ```
 
-Run tests:
+Run the test suite:
 
 ```bash
 make test
 ```
 
-Generate a v0 research brief artifact:
+Generate a research brief:
 
 ```bash
 PYTHONPATH=src python3 -m skillpack.cli generate-research-brief \
@@ -45,9 +56,7 @@ PYTHONPATH=src python3 -m skillpack.cli generate-research-brief \
   --audience "UX practitioners and PMs"
 ```
 
-The generated file is written under `outputs/`.
-
-Generate the other three skill artifacts:
+Generate the other skill artifacts:
 
 ```bash
 PYTHONPATH=src python3 -m skillpack.cli generate-design-qa \
@@ -63,7 +72,11 @@ PYTHONPATH=src python3 -m skillpack.cli generate-ux-review \
   --target-user "Product builders"
 ```
 
-Log a design/product decision:
+Generated artifacts are written under `outputs/`.
+
+## Decision trails
+
+The project also explores making product and design judgment more visible through structured decision logs.
 
 ```bash
 PYTHONPATH=src python3 -m skillpack.cli log-decision \
@@ -77,12 +90,21 @@ PYTHONPATH=src python3 -m skillpack.cli log-decision \
   --milestone v0-personalization
 ```
 
-Build the playbook from decision logs:
+Build the evolving playbook from those logs:
 
 ```bash
 PYTHONPATH=src python3 -m skillpack.cli build-playbook
 ```
 
-## Milestones
-- First 60-90 minutes: ship Codex-first v0 scope + role boundary docs + planning-gate reviews.
-- End of day: approved implementation brief + first working MVP slice committed and pushed.
+## Repository structure
+
+- `docs/`: strategy, planning, role boundaries, and review artifacts
+- `skills/`: skill specifications and operating guidance
+- `src/`: executable helpers for the working MVP workflows
+- `tests/`: automated checks
+- `logs/`: design and product decision trails
+- `outputs/`: generated review and research artifacts
+
+## What this experiment is testing
+
+The larger question is whether coding agents can become better product collaborators when UX research, design critique, and evidence calibration are built into their workflows—and where human interpretation must remain decisive.

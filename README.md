@@ -1,8 +1,26 @@
 # Design Skill Pack for AI Agent Coding Platforms
 
-**UX and product-design workflows that help coding agents evaluate the experience they are building—not only whether the code works.**
+**Working UX, product-discovery, and research workflows for coding agents that need to evaluate the experience they are building—not only whether the code works.**
 
-This Codex-first skill pack experiments with bringing stronger UX review, product discovery, research framing, and design QA into agent-assisted software development.
+I built this Codex-first skill pack to explore what happens when design judgment becomes part of the development loop itself. The current prototype turns four recurring practices—design QA, product-fit review, UX critique, and research framing—into inspectable workflows with working artifact generators, tests, and decision trails.
+
+The goal is not to turn design into a generic checklist. It is to help an agent produce a more useful first pass while keeping evidence quality, tradeoffs, and human judgment visible.
+
+## At a glance
+
+| | |
+| --- | --- |
+| **Problem** | Coding agents can validate implementation more easily than they can evaluate whether a product is understandable, useful, trustworthy, or grounded in evidence. |
+| **What is here** | Four skill contracts, executable artifact generators, artifact templates, automated tests, and a lightweight decision-log system. |
+| **Useful for** | Product teams building with coding agents, technical founders who need earlier UX feedback, and designers or researchers exploring how expert practice can be encoded without erasing judgment. |
+| **Current status** | A working v0: all four generators run locally, their contracts are tested, and the artifact structures are ready for critique and iteration. |
+
+## Inspect the approach before trying it
+
+- Read the [`design-qa`](skills/design-qa/SKILL.md) or [`research-brief`](skills/research-brief/SKILL.md) contract to see the role, boundaries, and expected output.
+- Inspect the [UX-review template](templates/ux_review.md.tmpl) or [research-brief template](templates/research_brief.md.tmpl) to see the artifact structure.
+- Follow one [personalization and calibration example](examples/praneet-calibration-2026-03-23.md).
+- See how my own design and research perspective is made explicit in the [Praneet lens](docs/praneet-lens.md) and [decision rules](docs/praneet-decision-rules.md).
 
 ## The product gap
 
@@ -15,6 +33,17 @@ AI coding agents are increasingly capable at implementation and code review, but
 - How can design judgment be encoded without flattening it into a generic checklist?
 
 This repository treats those as product and interaction-design problems, not just prompt-engineering tasks.
+
+## How the prototype works
+
+Each workflow combines four layers:
+
+1. A skill contract defines the role, boundaries, inputs, and expected output.
+2. An executable generator creates a concrete review or research artifact.
+3. A personal-perspective checkpoint makes the operating lens inspectable.
+4. A decision trail records important judgments so the system can be evaluated and improved over time.
+
+That structure is intentionally lightweight. It is enough to test whether the workflow improves product thinking before committing to a larger platform or deeper automation.
 
 ## Current skill set
 
@@ -105,6 +134,14 @@ PYTHONPATH=src python3 -m skillpack.cli build-playbook
 - `logs/`: design and product decision trails
 - `outputs/`: generated review and research artifacts
 
-## What this experiment is testing
+## What I am testing
 
 The larger question is whether coding agents can become better product collaborators when UX research, design critique, and evidence calibration are built into their workflows—and where human interpretation must remain decisive.
+
+This is also a design-management question: if teams increasingly build through agents, how should principles, critique practices, research standards, and escalation points become part of the system without becoming rigid or performative? This repository is my way of making that question testable.
+
+## Related work
+
+- [AI Agent UX Research Platform](https://github.com/mphaxise/ai-agent-ux-research-platform) — the broader research and product-strategy program.
+- [GStack Port for Codex](https://github.com/mphaxise/gstack-port-for-codex) — a larger experiment in adapting rigorous workflows across agent runtimes.
+- [Awesome Agent UX Research](https://github.com/mphaxise/awesome-agent-ux-research) — the supporting field guide and research collection.

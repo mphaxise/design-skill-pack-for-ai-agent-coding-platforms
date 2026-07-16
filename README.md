@@ -15,6 +15,18 @@ The goal is not to turn design into a generic checklist. It is to help an agent 
 | **Useful for** | Product teams building with coding agents, technical founders who need earlier UX feedback, and designers or researchers exploring how expert practice can be encoded without erasing judgment. |
 | **Current status** | A working v0: all four generators run locally, their contracts are tested, and the artifact structures are ready for critique and iteration. |
 
+```mermaid
+flowchart LR
+    A["Product question or user flow"] --> B["Skill contract"]
+    B --> C["Artifact generator"]
+    C --> D["Review or research artifact"]
+    D --> E["Human judgment"]
+    E --> F["Decision trail"]
+    F -. "improves the next run" .-> B
+```
+
+*The prototype makes the operating loop inspectable: a contract shapes the artifact, a person reviews the judgment, and important decisions become input to later work.*
+
 ## Inspect the approach before trying it
 
 - Read the [`design-qa`](skills/design-qa/SKILL.md) or [`research-brief`](skills/research-brief/SKILL.md) contract to see the role, boundaries, and expected output.

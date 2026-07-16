@@ -1,159 +1,229 @@
 # Design Skill Pack for AI Agent Coding Platforms
 
-**Working UX, product-discovery, and research workflows for coding agents that need to evaluate the experience they are building—not only whether the code works.**
+**A runnable prototype for bringing UX review, design QA, product-fit assessment, and research framing into AI-assisted software development.**
 
-I built this Codex-first skill pack to explore what happens when design judgment becomes part of the development loop itself. The current prototype turns four recurring practices—design QA, product-fit review, UX critique, and research framing—into inspectable workflows with working artifact generators, tests, and decision trails.
+Give the repository a short description of a product, feature, flow, or research question. It produces a structured Markdown artifact that makes the evidence bar, assumptions, risks, and decisions requiring human judgment explicit.
 
-The goal is not to turn design into a generic checklist. It is to help an agent produce a more useful first pass while keeping evidence quality, tradeoffs, and human judgment visible.
+I am using this project to test a practical question: as designers and researchers work closer to code, can their methods become part of an agent’s development loop without reducing design judgment to a checklist?
 
-## At a glance
+The current v0 is an evaluation scaffold. It does not inspect a live interface or conduct research by itself.
 
-| | |
-| --- | --- |
-| **Problem** | Coding agents can validate implementation more easily than they can evaluate whether a product is understandable, useful, trustworthy, or grounded in evidence. |
-| **What is here** | Four skill contracts, executable artifact generators, artifact templates, automated tests, and a lightweight decision-log system. |
-| **Useful for** | Product teams building with coding agents, technical founders who need earlier UX feedback, and designers or researchers exploring how expert practice can be encoded without erasing judgment. |
-| **Current status** | A working v0: all four generators run locally, their contracts are tested, and the artifact structures are ready for critique and iteration. |
+## What you can use today
 
-```mermaid
-flowchart LR
-    A["Product question or user flow"] --> B["Skill contract"]
-    B --> C["Artifact generator"]
-    C --> D["Review or research artifact"]
-    D --> E["Human judgment"]
-    E --> F["Decision trail"]
-    F -. "improves the next run" .-> B
-```
+| Workflow | Give it | It produces | Useful when |
+| --- | --- | --- | --- |
+| [`/design-qa`](skills/design-qa/SKILL.md) | A feature and target user | Severity-ranked findings, reproduction paths, and user impact | Checking experience quality before release |
+| [`/ux-review`](skills/ux-review/SKILL.md) | A flow, target user, and context | Prioritized issues, fixes, rationale, and open questions | Improving a flow during design or implementation |
+| [`/pmf-review`](skills/pmf-review/SKILL.md) | A product and audience segment | Evidence labels, fit risks, and validation actions | Testing product or feature-market assumptions before committing scope |
+| [`/research-brief`](skills/research-brief/SKILL.md) | A topic, audience, and decision | Hypotheses, method plan, risks, and next actions | Framing research around a real product decision |
 
-*The prototype makes the operating loop inspectable: a contract shapes the artifact, a person reviews the judgment, and important decisions become input to later work.*
+Every workflow has three parts:
 
-## Inspect the approach before trying it
+1. A skill contract defines the agent’s job, boundaries, and required output.
+2. A deterministic Python generator creates an artifact that can be inspected and tested.
+3. A practitioner lens applies explicit quality, evidence, risk, and escalation rules.
 
-- Read the [`design-qa`](skills/design-qa/SKILL.md) or [`research-brief`](skills/research-brief/SKILL.md) contract to see the role, boundaries, and expected output.
-- Inspect the [UX-review template](templates/ux_review.md.tmpl) or [research-brief template](templates/research_brief.md.tmpl) to see the artifact structure.
-- Follow one [personalization and calibration example](examples/praneet-calibration-2026-03-23.md).
-- See how my own design and research perspective is made explicit in the [Praneet lens](docs/praneet-lens.md) and [decision rules](docs/praneet-decision-rules.md).
+## Fastest way to try it
 
-## The product gap
-
-AI coding agents are increasingly capable at implementation and code review, but product teams still need stronger support for questions such as:
-
-- Is the experience understandable and usable?
-- Does the proposed feature solve a meaningful user problem?
-- What evidence supports the design decision?
-- Where should an agent act autonomously, ask for input, or stop?
-- How can design judgment be encoded without flattening it into a generic checklist?
-
-This repository treats those as product and interaction-design problems, not just prompt-engineering tasks.
-
-## How the prototype works
-
-Each workflow combines four layers:
-
-1. A skill contract defines the role, boundaries, inputs, and expected output.
-2. An executable generator creates a concrete review or research artifact.
-3. A personal-perspective checkpoint makes the operating lens inspectable.
-4. A decision trail records important judgments so the system can be evaluated and improved over time.
-
-That structure is intentionally lightweight. It is enough to test whether the workflow improves product thinking before committing to a larger platform or deeper automation.
-
-## Current skill set
-
-- **`/design-qa`** — identify usability, interaction, accessibility, and experience-quality risks
-- **`/pmf-review`** — examine product–market and feature–market assumptions
-- **`/ux-review`** — critique a flow from the user’s perspective and prioritize improvements
-- **`/research-brief`** — turn an emerging product question into a structured research brief
-
-The v0 establishes explicit role boundaries and security constraints for each skill, then implements working artifact-generation paths so the system can be tested rather than discussed only in theory.
-
-## Design principles
-
-- Preserve uncertainty and evidence quality instead of manufacturing confidence.
-- Separate product judgment from implementation correctness.
-- Make recommendations inspectable and open to human review.
-- Ask for user input only when ambiguity materially changes the output.
-- Treat the practitioner’s operating lens as a visible design choice, not hidden objectivity.
-- Start with small working probes before committing to platform-scale architecture.
-
-## Try it
-
-Validate the role contracts:
+Requirements: Python 3.10 or newer and `make`. The prototype has no third-party Python dependencies.
 
 ```bash
+git clone https://github.com/mphaxise/design-skill-pack-for-ai-agent-coding-platforms.git
+cd design-skill-pack-for-ai-agent-coding-platforms
 make check-contracts
-```
-
-Run the test suite:
-
-```bash
 make test
 ```
 
-Generate a research brief:
+Generate a UX review scaffold:
 
 ```bash
-PYTHONPATH=src python3 -m skillpack.cli generate-research-brief \
-  --topic "Codex-first Design Skill Pack" \
-  --audience "UX practitioners and PMs"
+PYTHONPATH=src python3 -m skillpack.cli generate-ux-review \
+  --flow "Checkout onboarding" \
+  --target-user "First-time shopper" \
+  --context "Mobile checkout with guest and account paths"
 ```
 
-Generate the other skill artifacts:
+Open the generated file:
+
+```bash
+sed -n '1,220p' outputs/ux-review-checkout-onboarding.md
+```
+
+The artifact should contain:
+
+- prioritized UX issues and recommended fixes
+- rationale tied to user outcomes
+- an explicit evidence and assumption boundary
+- a `Praneet POV Applied` section
+- a `Needs Your Judgment` section for decisions the system should not make silently
+
+## Use it with an AI coding agent
+
+The CLI is the deterministic test harness. To test the actual agent workflow, point your coding agent at one contract and give it real context from the product you are building.
+
+For example:
+
+```text
+Read skills/ux-review/SKILL.md and docs/praneet-lens.md.
+
+Review our first-time checkout flow for mobile shoppers. The flow is in
+src/checkout/, and the current implementation prioritizes guest checkout.
+Follow the skill's output contract, label anything not supported by evidence
+as an assumption, and stop at the required human-judgment gates.
+```
+
+This repository does not yet provide a one-command Codex installation. The files under [`skills/`](skills/) are inspectable workflow contracts that can be referenced directly or adapted for an agent platform.
+
+## Generate each artifact
+
+Design QA:
 
 ```bash
 PYTHONPATH=src python3 -m skillpack.cli generate-design-qa \
   --feature "Onboarding Flow" \
   --target-user "New users"
+```
 
+Product or feature-market fit review:
+
+```bash
 PYTHONPATH=src python3 -m skillpack.cli generate-pmf-review \
   --product "Design Skill Pack" \
   --segment "UX practitioners"
+```
 
+UX review:
+
+```bash
 PYTHONPATH=src python3 -m skillpack.cli generate-ux-review \
   --flow "Activation Flow" \
   --target-user "Product builders"
 ```
 
-Generated artifacts are written under `outputs/`.
+Research brief:
+
+```bash
+PYTHONPATH=src python3 -m skillpack.cli generate-research-brief \
+  --topic "AI-assisted design critique" \
+  --audience "Designers and engineering leads" \
+  --decision "Decide whether to test the workflow with one product team"
+```
+
+By default, generated artifacts are written to `outputs/`. Use `--out path/to/file.md` to choose a different destination. Run the CLI help to see every input:
+
+```bash
+PYTHONPATH=src python3 -m skillpack.cli --help
+```
+
+## How to test the repository
+
+### 1. Validate the contracts and practitioner lens
+
+```bash
+make check-contracts
+```
+
+This checks that all four workflows declare their objective, required output, handoffs, prohibited behavior, human decision gates, and security constraints.
+
+### 2. Run the automated suite
+
+```bash
+make test
+```
+
+The suite tests contract validation, all four generators, CLI integration, decision logging, and lens behavior.
+
+### 3. Run an end-to-end artifact check
+
+```bash
+PYTHONPATH=src python3 -m skillpack.cli generate-research-brief \
+  --topic "Onboarding abandonment" \
+  --audience "First-time users" \
+  --decision "Choose the next onboarding experiment" \
+  --out /tmp/onboarding-research-brief.md
+
+test -s /tmp/onboarding-research-brief.md
+grep -q "Needs Your Judgment" /tmp/onboarding-research-brief.md
+```
+
+### 4. Evaluate whether the skill changes agent behavior
+
+Run the same product question twice: once as an ordinary agent request, then again with the relevant `SKILL.md` and lens in context. Compare the results:
+
+- Are claims separated from assumptions?
+- Are findings tied to user impact rather than visual preference alone?
+- Is evidence quality visible?
+- Are high-stakes tradeoffs left for human judgment?
+- Does the output follow the required contract?
+
+That comparison is the core experiment this repository is designed to support.
+
+## How the prototype works
+
+```mermaid
+flowchart LR
+    A["Product, flow, or research question"] --> B["Skill contract"]
+    B --> C["Agent workflow or Python generator"]
+    D["Practitioner lens"] --> C
+    C --> E["Structured Markdown artifact"]
+    E --> F["Human critique and decision"]
+    F --> G["Optional decision trail"]
+```
+
+The default [Praneet lens](docs/praneet-lens.md) prioritizes user clarity and trust, makes evidence standards explicit, rejects dark patterns and vanity metrics, and asks for input at consequential taste or strategy gates. The machine-readable version is [`skills/contracts/praneet-lens.json`](skills/contracts/praneet-lens.json).
+
+Generators accept `--lens-path` if you want to test a different operating lens:
+
+```bash
+PYTHONPATH=src python3 -m skillpack.cli generate-ux-review \
+  --flow "Activation Flow" \
+  --target-user "Product builders" \
+  --lens-path path/to/your-lens.json
+```
 
 ## Decision trails
 
-The project also explores making product and design judgment more visible through structured decision logs.
+The repository can record important design and product decisions separately from generated artifacts:
 
 ```bash
 PYTHONPATH=src python3 -m skillpack.cli log-decision \
   --skill /research-brief \
   --stage strategy-gate \
-  --decision "Choose confidence-first brief scope" \
-  --rationale "Current cycle prioritizes trust and clarity" \
+  --decision "Test a narrower research scope" \
+  --rationale "We need a decision this week" \
   --confidence 0.82 \
   --needs-user-input \
-  --tags lens,strategy \
-  --milestone v0-personalization
+  --tags research,strategy
 ```
 
-Build the evolving playbook from those logs:
+Build a Markdown playbook from the log:
 
 ```bash
-PYTHONPATH=src python3 -m skillpack.cli build-playbook
+make playbook
 ```
 
-## Repository structure
+The decision log does not automatically retrain or modify the generators. It creates an inspectable trail for later evaluation and iteration.
 
-- `docs/`: strategy, planning, role boundaries, and review artifacts
-- `skills/`: skill specifications and operating guidance
-- `src/`: executable helpers for the working MVP workflows
-- `tests/`: automated checks
-- `logs/`: design and product decision trails
-- `outputs/`: generated review and research artifacts
+## Current limits
 
-## What I am testing
+- The Python generators create deterministic starting artifacts from short text inputs. They do not inspect screenshots, application code, analytics, or live sessions.
+- Generated findings are heuristic scaffolds, not evidence from usability testing or market research.
+- The research workflow creates a brief; it does not recruit participants, conduct sessions, or synthesize findings.
+- The contracts are Codex-first, but cross-platform portability has not yet been validated.
+- Human review remains necessary, especially for evidence claims, strategic choices, and irreversible recommendations.
 
-The larger question is whether coding agents can become better product collaborators when UX research, design critique, and evidence calibration are built into their workflows—and where human interpretation must remain decisive.
+## Repository map
 
-This is also a design-management question: if teams increasingly build through agents, how should principles, critique practices, research standards, and escalation points become part of the system without becoming rigid or performative? This repository is my way of making that question testable.
+- [`skills/`](skills/) contains the four workflow contracts and machine-readable contract data.
+- [`src/skillpack/`](src/skillpack/) contains the CLI, generators, lens loader, and decision-log helpers.
+- [`templates/`](templates/) contains the Markdown artifact structures.
+- [`tests/`](tests/) contains contract, generator, CLI, logging, and lens tests.
+- [`docs/`](docs/) contains the product rationale, practitioner lens, and decision rules.
+- [`examples/`](examples/) contains calibration material.
+- `outputs/` is the ignored local destination for generated artifacts.
 
 ## Related work
 
-- [AI Agent UX Research Platform](https://github.com/mphaxise/ai-agent-ux-research-platform) — the broader research and product-strategy program.
-- [GStack Port for Codex](https://github.com/mphaxise/gstack-port-for-codex) — a larger experiment in adapting rigorous workflows across agent runtimes.
-- [Awesome Agent UX Research](https://github.com/mphaxise/awesome-agent-ux-research) — the supporting field guide and research collection.
+- [AI Agent UX Research Platform](https://github.com/mphaxise/ai-agent-ux-research-platform) explores the broader research and product landscape.
+- [GStack Port for Codex](https://github.com/mphaxise/gstack-port-for-codex) adapts a wider set of product and engineering workflows for Codex.
+- [Awesome Agent UX Research](https://github.com/mphaxise/awesome-agent-ux-research) collects the supporting tools, patterns, and research.
